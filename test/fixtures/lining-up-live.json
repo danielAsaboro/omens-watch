@@ -1,0 +1,159 @@
+{
+  "asOf": {
+    "hour": "2026-02-28T06:00:00+00:00",
+    "index": 198
+  },
+  "note": "Signals and gaps from the grader. Tells at weight 0 are shown, not counted.",
+  "questions": [
+    {
+      "id": "iran",
+      "question": "US strikes Iran by February 28, 2026?",
+      "board": "app-one",
+      "status": "graded",
+      "gap": {
+        "points": -1.8,
+        "tells": 11.7,
+        "market": 13.5,
+        "hour": "2026-02-28T06:00:00+00:00"
+      },
+      "leadSource": null,
+      "leadSourceNote": "no tell carries weight: each is killed or ungraded",
+      "tells": [
+        {
+          "tell": "fresh-wallets",
+          "state": "Live",
+          "verdict": "killed",
+          "n": 96,
+          "rows": 318,
+          "lowN": false,
+          "weight": 0
+        },
+        {
+          "tell": "tankers",
+          "state": "Live",
+          "verdict": "killed",
+          "n": 96,
+          "rows": 318,
+          "lowN": false,
+          "weight": 0
+        },
+        {
+          "tell": "pizza",
+          "state": "Collecting",
+          "verdict": "ungraded",
+          "n": 0,
+          "rows": null,
+          "lowN": true,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "hormuz",
+      "question": "Hormuz closure",
+      "board": "app-one",
+      "status": "ungraded",
+      "gap": null,
+      "leadSource": null,
+      "leadSourceNote": "no tell carries weight: each is killed or ungraded",
+      "tells": [
+        {
+          "tell": "tankers",
+          "state": "Live",
+          "verdict": "ungraded",
+          "n": 0,
+          "rows": null,
+          "lowN": true,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "taiwan",
+      "question": "China × Taiwan",
+      "board": "app-one",
+      "status": "ungraded",
+      "gap": null,
+      "leadSource": null,
+      "leadSourceNote": "no tell carries weight: each is killed or ungraded",
+      "tells": [
+        {
+          "tell": "fresh-wallets",
+          "state": "Live",
+          "verdict": "ungraded",
+          "n": 0,
+          "rows": null,
+          "lowN": true,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "msft",
+      "question": "Microsoft 2026 layoffs",
+      "board": "app-two",
+      "status": "ungraded",
+      "gap": null,
+      "leadSource": null,
+      "leadSourceNote": "no tell carries weight: each is killed or ungraded",
+      "tells": [
+        {
+          "tell": "WARN filings",
+          "state": "Collecting",
+          "verdict": "ungraded",
+          "n": 0,
+          "rows": null,
+          "lowN": true,
+          "weight": 0
+        },
+        {
+          "tell": "EDGAR 8-K Item 2.05",
+          "state": "Collecting",
+          "verdict": "ungraded",
+          "n": 0,
+          "rows": null,
+          "lowN": true,
+          "weight": 0
+        },
+        {
+          "tell": "Job boards",
+          "state": "Collecting",
+          "verdict": "ungraded",
+          "n": 0,
+          "rows": null,
+          "lowN": true,
+          "weight": 0
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "question": "Meta 2026 layoffs",
+      "board": "app-two",
+      "status": "ungraded",
+      "gap": null,
+      "leadSource": null,
+      "leadSourceNote": "no tell carries weight: each is killed or ungraded",
+      "tells": [
+        {
+          "tell": "WARN filings",
+          "state": "Collecting",
+          "verdict": "ungraded",
+          "n": 0,
+          "rows": null,
+          "lowN": true,
+          "weight": 0
+        },
+        {
+          "tell": "Job boards",
+          "state": "Collecting",
+          "verdict": "ungraded",
+          "n": 0,
+          "rows": null,
+          "lowN": true,
+          "weight": 0
+        }
+      ]
+    }
+  ]
+}
