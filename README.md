@@ -118,3 +118,21 @@ The digest's tell lines, from the live MCP server:
 Signals only. Not trading advice.
 ```
 
+
+## It caught a real outage
+
+On its first runs, the check found that the forward log had gone quiet. Before the fix:
+
+```
+ALERT: no head for 25h 11m (limit 3h). Last head d0aff828 at 2026-12-02T06:10:50.000Z, seen on 1/3 relays.
+```
+
+Cause: the publisher's launchd PATH had no `/opt/homebrew/bin`, so `nak` was not found and no head was posted from 2026-12-02 06:10 UTC. The logger kept writing readings the whole time.
+
+After the PATH was fixed, head 7cda66b4 (seq 1888, covering 1452–1888) was posted at 2026-12-03 13:20 UTC. The next check:
+
+```
+wss://relay.primal.net: ok, newest head age 0h 0m
+OK: newest head 7cda66b4 is 0h 0m old, seen on 1/3 relays.
+new head since last check
+```
