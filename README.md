@@ -13,10 +13,12 @@ A Kiro Crew app that watches the Omens project.
 Install the app from a local folder:
 
 ```sh
-curl -X POST http://localhost:5476/api/apps/install -d '{"source": "/path/to/omens-watch"}'
+git clone https://github.com/danielAsaboro/omens-watch
+kirocrew app install ./omens-watch
+kirocrew app enable omens-watch
 ```
 
-You can also use Apps -> Install from local path in the dashboard. Then enable the app.
+Or in the dashboard: Apps → Discover → Manage app sources → Install from Path, then Library → Enable. Crew asks you to trust the app's code before it enables it.
 
 Crew puts the app in `~/.kiro/crew/apps/omens-watch`.
 
@@ -29,13 +31,15 @@ Each script calls `node` in the app folder. Then it sends a notification with th
 - `crons/forward_head_check.py` runs every hour. It calls `node scripts/check-head.mjs --json`. It notifies on an alert, on a new head, or on a failure. Otherwise it stays quiet.
 - `crons/morning_digest.py` runs at 07:00. It calls `node scripts/digest.mjs`. It notifies with the digest, or with the failure.
 
-Test a cron without waiting for the schedule:
+Fire a cron now instead of waiting:
 
 ```sh
-cd ~/.kiro/crew/apps/omens-watch
-kirocrew cron preview crons/forward_head_check.py:run
-kirocrew cron preview crons/morning_digest.py:run
+kirocrew cron list | grep omens-watch    # find the job ids
+kirocrew cron trigger <job id>
+kirocrew cron history <job id>
 ```
+
+After you change a cron in `app.json`, disable and enable the app. Crew only reads a cron's script when it creates the job.
 
 ## Run by hand
 
@@ -66,7 +70,51 @@ npm test                               # node and python tests
 
 ## How Kiro Crew built it
 
-The spec was run in the Kiro Crew Task Runner.
+Kiro Crew wrote the code. Each spec is in the repo. Each one ran in the Task Runner (dashboard → Task Runner → From Spec, run unattended, workspace set to this repo). Crew planned the steps, ran each in its own session, reviewed the diff and committed it as `step N: …`.
+
+| Spec | What it did | Steps |
+| --- | --- | --- |
+| [`TASK.md`](TASK.md) | First build: scripts, tests, agent, skill, manifest, README | 21/21 passed |
+| [`FIX-1.md`](FIX-1.md) | Render the real `what_is_lining_up` shape (captured in `test/fixtures/lining-up-live.json`) | 8/8 passed |
+| [`FIX-2.md`](FIX-2.md) | Move the crons to Python script crons so they run unattended | 9/9 passed |
+
+Each fix came from running the app for real. The first digest printed tell lines with no names. The first agent cron had no shell and no one to answer its prompts, so it did nothing. The fixes went back to Crew as new specs.
+
+![Task Runner: 21/21 steps done](docs/proof/crew-task-runner-21-of-21.jpg)
 
 ## Proof it ran
+
+Kiro Crew 0.14.1 on macOS, Dec 3 2026.
+
+`npm test`: 26 node tests and 6 python tests pass.
+
+`kirocrew cron history` after triggering both jobs in the gateway:
+
+```
+omens-watch/forward-head-check  2026-12-03 08:50:46  success  4.2s
+omens-watch/morning-digest      2026-12-03 08:51:08  success  1.3s
+```
+
+The hourly check against the live relays, by hand. The log really had stopped publishing, so it alerts:
+
+```
+wss://relay.damus.io: ok, newest head age 25h 11m
+wss://nos.lol: ok, newest head age 184h 53m
+wss://relay.primal.net: ok, newest head age 147h 10m
+ALERT: no head for 25h 11m (limit 3h). Last head d0aff828 at 2026-12-02T06:10:50.000Z, seen on 1/3 relays.
+exit=2
+```
+
+The same alert, as the Crew notification from the cron run. Damus errored on that run, so the newest head it could see was older:
+
+![Crew notification: Omens Watch ALERT](docs/proof/crew-alert-notification.jpg)
+
+The digest's tell lines, from the live MCP server:
+
+```
+- fresh-wallets: killed · n=96
+- tankers: killed · n=96
+- pizza: ungraded · n=0 · low n · Collecting
+Signals only. Not trading advice.
+```
 
