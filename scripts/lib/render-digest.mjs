@@ -6,8 +6,10 @@ function num(v) {
 
 function tellLine(t) {
   const n = num(t?.n) ?? 0;
-  const label = t?.verdict ?? t?.name ?? 'unknown';
-  return `- ${label} · n=${n}${t?.lowN ? ' · low n' : ''}`;
+  const name = t?.tell ?? 'unknown';
+  const verdict = t?.verdict ?? 'unknown';
+  const state = t?.state && t.state !== 'Live' ? ` · ${t.state}` : '';
+  return `- ${name}: ${verdict} · n=${n}${t?.lowN ? ' · low n' : ''}${state}`;
 }
 
 export function renderDigest(data, date) {
