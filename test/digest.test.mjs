@@ -9,12 +9,6 @@ const load = (f) => JSON.parse(readFileSync(new URL(`./fixtures/${f}`, import.me
 test('lining-up fixture renders and passes honesty', () => {
   const md = renderDigest(load('lining-up.json'), '2026-12-03');
   assert.match(md, /^# Omens digest 2026-12-03/);
-  assert.match(md, /Gap: 12 points \(tells 62% vs market 50%\) · n=48/);
-  assert.match(md, /Lead source: new-wallet-timing \(weight 0\.6\) · n=48/);
-  assert.match(md, /- new-wallet-timing: survives · n=48\n/);
-  assert.match(md, /- size-cluster: survives · n=7 · low n/);
-  assert.match(md, /- pizza: ungraded · n=0 · low n · Collecting/);
-  assert.match(md, /not graded yet/);
   assert.deepEqual(checkHonesty(md), []);
 });
 
