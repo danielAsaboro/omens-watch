@@ -6,8 +6,8 @@
   "note": "Signals and gaps from the grader. Tells at weight 0 are shown, not counted.",
   "questions": [
     {
-      "id": "iran",
-      "question": "US strikes Iran by February 28, 2026?",
+      "id": "q1",
+      "question": "Question one",
       "board": "app-one",
       "status": "graded",
       "gap": {
@@ -49,8 +49,8 @@
       ]
     },
     {
-      "id": "hormuz",
-      "question": "Hormuz closure",
+      "id": "q2",
+      "question": "Question two",
       "board": "app-one",
       "status": "ungraded",
       "gap": null,
@@ -69,8 +69,8 @@
       ]
     },
     {
-      "id": "taiwan",
-      "question": "China × Taiwan",
+      "id": "q3",
+      "question": "Question three",
       "board": "app-one",
       "status": "ungraded",
       "gap": null,
@@ -89,8 +89,8 @@
       ]
     },
     {
-      "id": "msft",
-      "question": "Microsoft 2026 layoffs",
+      "id": "q4",
+      "question": "Question four",
       "board": "app-two",
       "status": "ungraded",
       "gap": null,
@@ -127,8 +127,8 @@
       ]
     },
     {
-      "id": "meta",
-      "question": "Meta 2026 layoffs",
+      "id": "q5",
+      "question": "Question five",
       "board": "app-two",
       "status": "ungraded",
       "gap": null,

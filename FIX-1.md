@@ -19,4 +19,4 @@ The real shape is:
 
 ## Acceptance criteria
 - `npm test` passes.
-- `OMENS_DIR=/Users/MAC/development/kiroween node scripts/digest.mjs` prints tell names and the Iran gap, and exits 0.
+- `OMENS_DIR=/Users/MAC/development/kiroween node scripts/digest.mjs` prints tell names and the gap of the first graded question, and exits 0.
