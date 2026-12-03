@@ -10,29 +10,32 @@ A Kiro Crew app that watches the Omens project.
 
 ## Install into Crew
 
+Install the app from a local folder:
+
 ```sh
 curl -X POST http://localhost:5476/api/apps/install -d '{"source": "/path/to/omens-watch"}'
 ```
 
-Then enable the app. Or use Apps -> Install from local path in the dashboard.
+You can also use Apps -> Install from local path in the dashboard. Then enable the app.
 
-The app lives in `~/.kiro/crew/apps/omens-watch`.
+Crew puts the app in `~/.kiro/crew/apps/omens-watch`.
 
 ## How it runs
 
-The two crons are Python scripts. They run with no agent and no approvals.
+The two crons are Python scripts. They run with no agent and no approvals. Nobody needs to answer a prompt.
 
-- `crons/forward_head_check.py` runs every hour. It calls `node scripts/check-head.mjs --json`. It sends a notification on an alert, on a new head, or on a failure. Otherwise it stays quiet.
-- `crons/morning_digest.py` runs at 07:00. It calls `node scripts/digest.mjs` and sends the digest as a notification.
+Each script calls `node` in the app folder. Then it sends a notification with the result.
 
-Test one without waiting for the schedule:
+- `crons/forward_head_check.py` runs every hour. It calls `node scripts/check-head.mjs --json`. It notifies on an alert, on a new head, or on a failure. Otherwise it stays quiet.
+- `crons/morning_digest.py` runs at 07:00. It calls `node scripts/digest.mjs`. It notifies with the digest, or with the failure.
+
+Test a cron without waiting for the schedule:
 
 ```sh
+cd ~/.kiro/crew/apps/omens-watch
 kirocrew cron preview crons/forward_head_check.py:run
 kirocrew cron preview crons/morning_digest.py:run
 ```
-
-Run the preview from `~/.kiro/crew/apps/omens-watch`.
 
 ## Run by hand
 
