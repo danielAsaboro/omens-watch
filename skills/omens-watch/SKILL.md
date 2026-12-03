@@ -6,7 +6,7 @@ triggers: [omens, forward log, chain head, digest, lining up]
 
 # Omens Watch
 
-Run both commands from the app folder.
+First `cd ~/.kiro/crew/apps/omens-watch`. Then run the scripts. The hourly and morning crons run the same scripts on their own, with no agent.
 
 ## Check the chain head
 

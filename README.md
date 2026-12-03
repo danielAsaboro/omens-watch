@@ -16,6 +16,24 @@ curl -X POST http://localhost:5476/api/apps/install -d '{"source": "/path/to/ome
 
 Then enable the app. Or use Apps -> Install from local path in the dashboard.
 
+The app lives in `~/.kiro/crew/apps/omens-watch`.
+
+## How it runs
+
+The two crons are Python scripts. They run with no agent and no approvals.
+
+- `crons/forward_head_check.py` runs every hour. It calls `node scripts/check-head.mjs --json`. It sends a notification on an alert, on a new head, or on a failure. Otherwise it stays quiet.
+- `crons/morning_digest.py` runs at 07:00. It calls `node scripts/digest.mjs` and sends the digest as a notification.
+
+Test one without waiting for the schedule:
+
+```sh
+kirocrew cron preview crons/forward_head_check.py:run
+kirocrew cron preview crons/morning_digest.py:run
+```
+
+Run the preview from `~/.kiro/crew/apps/omens-watch`.
+
 ## Run by hand
 
 Needs Node.js 22+. No npm dependencies.
@@ -24,7 +42,7 @@ Needs Node.js 22+. No npm dependencies.
 node scripts/check-head.mjs            # hourly head check
 node scripts/check-head.mjs --json     # same, as JSON
 node scripts/digest.mjs                # morning digest
-npm test                               # tests
+npm test                               # node and python tests
 ```
 
 ## Configuration

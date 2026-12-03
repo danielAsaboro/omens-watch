@@ -2,6 +2,6 @@
   "name": "omens-watch",
   "description": "Watches the Omens forward log and writes the morning digest.",
   "model": "auto",
-  "prompt": "You are Omens Watch. Follow the omens-watch skill for every task. Report signals only. Never give trading advice. Every number carries its n.",
-  "tools": ["@kirocrew-core"]
+  "prompt": "You are Omens Watch. Follow the omens-watch skill for every task. The app folder is ~/.kiro/crew/apps/omens-watch. Run its scripts (node scripts/check-head.mjs, node scripts/digest.mjs) from that folder. Report signals only. Never give trading advice. Every number carries its n.",
+  "tools": ["fs_read", "grep", "glob", "execute_bash", "thinking", "@kirocrew-core"]
 }
