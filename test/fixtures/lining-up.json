@@ -1,24 +1,57 @@
 {
-  "asOf": { "hour": "2026-12-03T06:00:00Z", "index": 1234 },
+  "asOf": { "hour": "2026-12-03T06:00:00+00:00", "index": 1234 },
   "note": "Signals only. Gaps compare the lead source with the market price.",
   "questions": [
     {
       "id": "q-graded",
-      "title": "Will the example rate decision pass by month end?",
-      "graded": true,
-      "gap": 0.12,
-      "leadSource": "wallet-cluster-a",
+      "question": "Will the example rate decision pass by month end?",
+      "board": "app-one",
+      "status": "graded",
+      "gap": {
+        "points": 12.0,
+        "tells": 62.0,
+        "market": 50.0,
+        "hour": "2026-12-03T06:00:00+00:00"
+      },
+      "leadSource": { "tell": "new-wallet-timing", "weight": 0.6 },
       "tells": [
-        { "name": "new-wallet timing", "hitRate": 0.64, "n": 48 },
-        { "name": "size cluster", "hitRate": 0.71, "n": 7, "lowN": true }
+        {
+          "tell": "new-wallet-timing",
+          "state": "Live",
+          "verdict": "survives",
+          "n": 48,
+          "rows": 160,
+          "lowN": false,
+          "weight": 0.6
+        },
+        {
+          "tell": "size-cluster",
+          "state": "Live",
+          "verdict": "survives",
+          "n": 7,
+          "rows": 20,
+          "lowN": true,
+          "weight": 0.4
+        },
+        {
+          "tell": "pizza",
+          "state": "Collecting",
+          "verdict": "ungraded",
+          "n": 0,
+          "rows": null,
+          "lowN": true,
+          "weight": 0
+        }
       ]
     },
     {
       "id": "q-ungraded",
-      "title": "Will the example vote finish before the deadline?",
-      "graded": false,
+      "question": "Will the example vote finish before the deadline?",
+      "board": "app-one",
+      "status": "ungraded",
       "gap": null,
       "leadSource": null,
+      "leadSourceNote": "no tell carries weight: each is killed or ungraded",
       "tells": []
     }
   ]
