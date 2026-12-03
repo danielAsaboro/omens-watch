@@ -1,0 +1,25 @@
+{
+  "asOf": { "hour": "2026-12-03T06:00:00Z", "index": 1234 },
+  "note": "Signals only. Gaps compare the lead source with the market price.",
+  "questions": [
+    {
+      "id": "q-graded",
+      "title": "Will the example rate decision pass by month end?",
+      "graded": true,
+      "gap": 0.12,
+      "leadSource": "wallet-cluster-a",
+      "tells": [
+        { "name": "new-wallet timing", "hitRate": 0.64, "n": 48 },
+        { "name": "size cluster", "hitRate": 0.71, "n": 7, "lowN": true }
+      ]
+    },
+    {
+      "id": "q-ungraded",
+      "title": "Will the example vote finish before the deadline?",
+      "graded": false,
+      "gap": null,
+      "leadSource": null,
+      "tells": []
+    }
+  ]
+}
