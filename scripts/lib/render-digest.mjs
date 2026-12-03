@@ -1,4 +1,4 @@
-import { FOOTER } from './honesty.mjs';
+import { FOOTER, checkHonesty } from './honesty.mjs';
 
 function num(v) {
   return typeof v === 'number' && Number.isFinite(v) ? v : null;
@@ -20,7 +20,11 @@ export function renderDigest(data, date) {
   const out = [`# Omens digest ${date}`, ''];
   const asOf = data?.asOf;
   out.push(asOf && asOf.hour != null ? `as of: ${asOf.hour}` : 'as of: unknown', '');
-  if (data?.note) out.push(String(data.note), '');
+  if (data?.note) {
+    // Server note is free text. Keep it only if it passes the honesty rules.
+    const note = String(data.note).replace(/\s*\n\s*/g, ' ').trim();
+    if (note && checkHonesty(note).length === 0) out.push(note, '');
+  }
 
   const questions = Array.isArray(data?.questions) ? data.questions : [];
   questions.forEach((q, i) => {
