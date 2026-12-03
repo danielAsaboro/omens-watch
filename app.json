@@ -1,0 +1,49 @@
+{
+  "name": "omens-watch",
+  "version": "0.1.0",
+  "displayName": "Omens Watch",
+  "description": "Hourly check of the Omens forward log on Nostr, plus a morning digest of what is lining up. Signals only.",
+  "author": "danielAsaboro",
+  "license": "MIT",
+  "tags": ["omens", "nostr", "monitoring", "digest"],
+  "agents": ["agents/omens-watch.json"],
+  "skills": ["skills/omens-watch"],
+  "crons": [
+    {
+      "name": "forward-head-check",
+      "every": 3600,
+      "agent": "omens-watch",
+      "message": "Run `node scripts/check-head.mjs` from the omens-watch app folder. Report the verdict in one or two plain sentences."
+    },
+    {
+      "name": "morning-digest",
+      "cron_expr": "0 7 * * *",
+      "agent": "omens-watch",
+      "message": "Run `node scripts/digest.mjs` from the omens-watch app folder and post the digest. Signals only. Every number carries its n."
+    }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "check-forward-log",
+        "title": "Omens: check forward log",
+        "prompt": "Run `node scripts/check-head.mjs` from the omens-watch app folder and report the verdict."
+      },
+      {
+        "id": "omens-digest",
+        "title": "Omens: today's digest",
+        "prompt": "Run `node scripts/digest.mjs` from the omens-watch app folder and show me today's digest."
+      }
+    ]
+  },
+  "dependencies": {
+    "commands": ["node"],
+    "optionalCommands": ["pnpm"]
+  },
+  "permissions": {
+    "api": ["/api/crons", "/api/status"],
+    "cron": true,
+    "network": true,
+    "storage": true
+  }
+}
