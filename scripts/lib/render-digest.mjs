@@ -4,12 +4,6 @@ function num(v) {
   return typeof v === 'number' && Number.isFinite(v) ? v : null;
 }
 
-// Gap arrives as a fraction (0.12). Show it in points (12).
-function toPoints(gap) {
-  const p = Math.round(gap * 1000) / 10;
-  return Object.is(p, -0) ? 0 : p;
-}
-
 function tellLine(t) {
   const n = num(t?.n) ?? 0;
   const label = t?.verdict ?? t?.name ?? 'unknown';
@@ -30,14 +24,20 @@ export function renderDigest(data, date) {
   questions.forEach((q, i) => {
     out.push(`## ${q?.title ?? q?.question ?? q?.id ?? `Question ${i + 1}`}`, '');
     const tells = Array.isArray(q?.tells) ? q.tells : [];
-    const gap = num(q?.gap);
-    if (q?.graded === false || gap === null) {
+    const gap = q?.gap && typeof q.gap === 'object' ? q.gap : null;
+    if (q?.status !== 'graded' || gap === null || num(gap.points) === null) {
       out.push('not graded yet');
     } else {
-      const lead = tells.find((t) => t?.source === q.leadSource) ?? tells[0];
-      const n = num(q?.leadN) ?? num(lead?.n) ?? 0;
-      out.push(`Gap: ${toPoints(gap)} points (tells vs market) · n=${n}`);
-      if (q.leadSource) out.push(`Lead source: ${q.leadSource}`);
+      // Gap values are already in points (percent).
+      const n = Math.max(0, ...tells.map((t) => num(t?.n) ?? 0));
+      out.push(`Gap: ${gap.points} points (tells ${gap.tells}% vs market ${gap.market}%) · n=${n}`);
+      const ls = q.leadSource;
+      if (ls && ls.tell) {
+        const lead = tells.find((t) => t?.tell === ls.tell);
+        out.push(`Lead source: ${ls.tell} (weight ${ls.weight}) · n=${num(lead?.n) ?? 0}`);
+      } else if (q.leadSourceNote) {
+        out.push(String(q.leadSourceNote));
+      }
     }
     if (tells.length) out.push('', ...tells.map(tellLine));
     out.push('');
