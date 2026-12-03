@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fetchHeads, isHeadEvent } from './lib/nostr.mjs';
 import { computeVerdict, relayLine } from './lib/verdict.mjs';
+import { readPrevHead, isNewHead, writeState, appendCheck } from './lib/state.mjs';
 
 const PUBKEY = 'c5487c7002a1f6cd663b7324e1e28b14727ebd2da4db5cf82f0cffcd900b00d2';
 const RELAYS = ['wss://relay.damus.io', 'wss://nos.lol', 'wss://relay.primal.net'];
@@ -42,11 +43,8 @@ async function main() {
   const now = Math.floor(Date.now() / 1000);
   const v = computeVerdict({ results, now, maxAgeHours: opts.maxAgeHours });
 
-  let prev = null;
-  try {
-    prev = JSON.parse(readFileSync(opts.state, 'utf8')).head ?? null;
-  } catch {}
-  const isNew = v.head !== null && v.head !== prev;
+  const prev = readPrevHead(opts.state);
+  const isNew = isNewHead(v.head, prev);
 
   const lines = results.map((r) => relayLine(r, now));
   const time = new Date(now * 1000).toISOString();
@@ -60,13 +58,8 @@ async function main() {
     relays: results.map((r) => ({ relay: r.relay, status: r.status, error: r.error, line: relayLine(r, now) })),
   };
 
-  appendFileSync(
-    join(dataDir, 'checks.jsonl'),
-    JSON.stringify({ time, verdict: v.verdict, ageSeconds: v.ageSeconds, head: v.head, relays: out.relays }) + '\n',
-  );
-  if (v.head) {
-    writeFileSync(opts.state, JSON.stringify({ head: v.head, checkedAt: time }, null, 2) + '\n');
-  }
+  appendCheck(opts.state, { time, verdict: v.verdict, ageSeconds: v.ageSeconds, head: v.head, relays: out.relays });
+  if (v.head) writeState(opts.state, v.head, time);
 
   if (opts.json) {
     console.log(JSON.stringify(out, null, 2));
